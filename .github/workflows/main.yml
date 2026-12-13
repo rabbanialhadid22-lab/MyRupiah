@@ -19,14 +19,13 @@ jobs:
       - name: Siapkan file
         run: |
           mkdir -p www assets
-          f=$(find . -name "myrupiah-app*.html" -not -path "./node_modules/*" | sort -V | tail -1)
-          test -n "$f" || { echo "file myrupiah-app tidak ditemukan"; exit 1; }
+          f=$(grep -rl "MyRupiah versi 4" --include="*.html" . --exclude-dir=node_modules --exclude-dir=android --exclude-dir=www | head -1)
+          test -n "$f" || { echo "File aplikasi versi 4 tidak ditemukan. Unggah myrupiah-app-v4.html"; exit 1; }
           echo "Memakai: $f"
           cp "$f" www/index.html
-          grep -c "t-hutang" www/index.html
           for n in icon-only icon-background icon-foreground; do
-            p=$(find . -name "mr-$n.png" -not -path "./node_modules/*" | head -1)
-            test -n "$p" || { echo "mr-$n.png tidak ditemukan"; exit 1; }
+            p=$(find . -name "ml-$n.png" -not -path "./node_modules/*" | head -1)
+            test -n "$p" || { echo "ml-$n.png tidak ditemukan. Unggah tiga file ml-icon-*.png"; exit 1; }
             cp "$p" assets/$n.png
           done
           ls -R www assets
